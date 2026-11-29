@@ -11,6 +11,7 @@
   "homepage": "https://github.com/ahump20/gta6-mcp#readme",
   "bugs": "https://github.com/ahump20/gta6-mcp/issues",
   "keywords": [
+    "mcp",
     "gta6",
     "grand-theft-auto-vi",
     "claude-code",
@@ -30,12 +31,12 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && chmod +x dist/index.js",
-    "check:fixtures": "node scripts/check-fixtures.mjs",
-    "prepare": "npm run build",
-    "smoke": "node scripts/smoke.mjs",
-    "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "validate:evidence": "node scripts/validate-evidence.mjs"
+    "test": "vitest run",
+    "validate:evidence": "node scripts/validate-evidence.mjs",
+    "check:fixtures": "node scripts/check-fixtures.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "prepare": "npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",
