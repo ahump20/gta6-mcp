@@ -511,3 +511,92 @@ Reviewer: Claude Fable 5.2 (AI agent, Anthropic), Claude Code session. 2026-11-2
 | Not tested | Codex through `npx` on v0.1.3, the ChatGPT desktop app, the IDE extension. No entry was checked in the game. |
 
 The filtered record of the two `npx` runs is attached to the release as `gta6-mcp-0.1.3-verification.json`, with the wire logs beside it.
+
+## 25. Launch-week guide re-read, 2026-11-29 — nothing promoted
+
+Reviewer: Muse Spark (AI agent), 2026-11-29, 09:44–09:50 UTC (03:44–03:50 CST). This section is the dated record of the re-reads the audit asked for. It changes no label in `data/evidence.json` and adds no new evidence level.
+
+### The rule that decided everything
+
+VERIFICATION §2/§6: the guides all read the same in-game list — the Cheats tab in the Progress menu, which appears only after the credits. Matching tables are one origin, not two. A promotion needs official documentation, a guide's own stated test of input + effect + platform, two independent reports, or two frame-inspected gameplay videos sharing no URL, origin or account. No cheat met that on 2026-11-29.
+
+So: **nothing was promoted.** There is no `cross-confirmed` level in this codebase, and none was added — adding it on matching tables alone would mislabel the evidence. Confirmed stays 0. The 18 manifest codes stay `unverified`. Attack Force stays `conflicting`. The "21 cross-confirmed / 40 TBC" count from the Nov 25 social sweep is not adopted.
+
+### What each guide was re-read to say
+
+| Guide | Checked at (UTC, 2026-11-29) | URL | What it says it tested |
+|---|---|---|---|
+| Dexerto | 09:44 | https://www.dexerto.com/wikis/gta-6/cheat-codes/ | Nothing per code. Updated 2026-11-23T11:12Z; lists 11 inputs only. States the story-gate, entry method, and that cheats disable trophies and saving. |
+| RockstarSpy | 09:44 | https://rockstarspy.com/gta-6/gta-6-cheats/ | Nothing per code. Published Nov 25, 2026; claims 21 inputs "cross-confirmed" (two named outlets print the same input). Its own page admits G2A still files Videotape and Dark Mirror as newly reported, and that the guides read the same in-game list. Calls the PC version "CONFIRMED as planned, no release date announced" — RockstarSpy's wording, not an official announcement; not adopted. |
+| GameSpot | 09:47 | https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/ | The story-gate only: "We loaded a fresh save to test that [cheats don't work before beating the game]". Not an input, effect or platform test. Direct read now works (was HTTP 403 on Nov 21). Now lists all 61 inputs. Attack Force is still 8 inputs. The Vehicle Force line is malformed ("Up Down", missing comma). |
+| Checkpoint | 09:49 | https://checkpointmag.com/en/guias/gta-6-codigos-cheats-como-desbloquear | Nothing per code. Updated Nov 24, 2026; "2 sources per fact". Its own table marks Videotape and Dark Mirror "Unsourced … GamesRadar+ only" and says it "did not find [them] on another list" — which contradicts RockstarSpy's tracker.gg claim as of Nov 24 (tracker.gg updated Nov 26, after Checkpoint). Records the $250,000 and Cycle Weather unlock conflicts below. |
+| tracker.gg | 09:49 | https://tracker.gg/gta6/cheats | Nothing per code. Last updated Nov 26, 2026. Lists all 61 inputs. Videotape and Dark Mirror present, same inputs as GameSpot and Insider Gaming. |
+| Insider Gaming | 09:49 | https://insider-gaming.com/all-gta-6-cheats-best-grand-theft-auto-6-cheat-codes/ | Nothing per code. Updated Nov 27, 2026. "We'll update as we make progress through the game." Gives different unlocks for $250,000, Unlimited Focus, Attack Force and Cycle Weather (see below). Videotape and Dark Mirror present, same inputs as GameSpot and tracker.gg. |
+| GamesRadar+ | 09:49 | (direct read refused, HTTP 403) | Not re-read directly. Cited second-hand via Checkpoint and RockstarSpy only. |
+| Polygon | 09:50 | (direct read failed, DNS/timeout) | Not re-read directly. Cited second-hand via Checkpoint (story-gate, entry, $250,000 fenced-goods unlock) and search results. |
+| PC Gamer | — | (not re-read directly) | Positions second-hand via search results only: Max Ammo 20 bronze medals (vs 25 elsewhere); Attack Force 9 inputs; "loaded an earlier save to test codes mid-story, and they did nothing" — a story-gate test, not an input/effect test. |
+
+### Per-cheat record (the 21 inputs from the Nov 25 sweep)
+
+Every input below is printed identically by the majority of the guides re-read — and every one stays `unverified`, because the guides share one origin (the in-game list). "Majority" means RockstarSpy, GameSpot, tracker.gg, Insider Gaming and Checkpoint agree unless noted. Unlocks are the majority wording unless noted.
+
+| Cheat | Input (majority) | Re-read in | Status after re-read | Notes |
+|---|---|---|---|---|
+| $250,000 | ↑ → ↓ ← ↑ ← ↓ → | Dexerto, RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock conflicting: finish the story (GameSpot, tracker.gg, Dexerto) vs make $250,000 from fenced goods (Polygon/Shacknews via Checkpoint; Insider Gaming). |
+| Unlimited Focus | ↓ ↑ ↑ ↓ ↑ ↓ ↑ ↓ ↑ → | Dexerto, RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | **conflicting (input)** | Dexerto prints the 8th and 9th presses swapped (↑ ↓ instead of ↓ ↑). Unlock conflicting: finish the story vs get 100 headshot kills (Insider Gaming). |
+| Attack Force | ↓ ↑ ← ← → ↓ ↓ ↑ ↓ (9) | RockstarSpy, GameSpot (8), tracker.gg, Insider Gaming, Checkpoint | conflicting (unchanged) | GameSpot still prints 8 inputs (↓ ↑ ← → ↓ ↓ ↑ ↓) on a live read, Nov 29. Shared-prefix family: Attack Force / Exploding Balls / Vehicle Force share the first six inputs ↓ ↑ ← ← → ↓. Unlock conflicting: finish the story vs kill/knock out 100 enemies with melee (Insider Gaming; Radio Times earlier). |
+| Cycle Weather | ↓ → ↑ ↓ → ↑ → (7) | Dexerto, RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | **conflicting (input)** | Dexerto prints 8 presses (extra → at the end). Unlock conflicting: finish the story (GameSpot, tracker.gg, VICE/Red Bull/Beebom/MeowDB via Checkpoint) vs reveal the whole map (GamesRadar+/Shacknews via Checkpoint; Insider Gaming). |
+| Drunk | ↑ ← → ↑ ↑ ← → ↑ ← → | Dexerto, RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock: spend $2,500 on alcohol. Checkpoint notes VICE, Red Bull, Beebom and MeowDB do not list it yet. New row in this section only — see below. |
+| Body Armor | ↓ ↑ ← ↑ ↑ ↑ ↑ ↑ ↓ ↓ | RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock: 100 workouts. |
+| Raise Heat Level | ← ↓ → ↓ ↑ ↓ ↑ | Dexerto, RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock: escape a 3-star wanted level 25 times. (Dexerto says "lose"; same count.) |
+| Raise Wanted Level | ← ↓ → ↓ ↑ → ↑ (7) | Dexerto, RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | **conflicting (input)** | Dexerto prints 8 presses (extra ↑). Unlock: escape a 3-star wanted level 50 times. |
+| Max Ammo | ↓ ↑ → ↓ ← ← ↑ ↑ ↓ ← | Dexerto, RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock conflicting: 25 bronze-or-better range medals (majority) vs 20 (PC Gamer, second-hand). |
+| Infinite Ammo | ↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓ | Dexerto, RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock: 25 silver-or-better range medals. |
+| No Reload | ↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↑ | Dexerto, RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock: 25 gold range medals. |
+| Vehicle Force | ↓ ↑ ← ← → ↓ ← ↑ ↓ | RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock: kill 25 enemies with a vehicle. GameSpot's line is malformed (missing comma) but the presses match. |
+| Exploding Balls | ↓ ↑ ← ← → ↓ ↓ ↑ → | RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock: hit 20 enemies with explosive damage. |
+| Maibatsu Boomazoom | ← ↑ → ↓ ← ← ↑ ← | Dexerto, RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock: 5 shopping challenges. |
+| MTL Pumper | ← ↑ → ↓ ← → → ↑ | RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock: discover in the Progress menu. |
+| HVY Bulldozer | ← ↑ → ↓ ← → → ↓ | RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock: discover in the Progress menu. |
+| Cataclysm | ↓ ↓ ↑ → → ↑ ← ← → → | RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock: discover Martha's Vamos. |
+| Dollhouse | ↓ ↓ ↑ → → ↑ ← ← ↓ → | RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock: spend 8 hours with your partner. |
+| Faded Glory | ↓ ↓ ↑ → → ↑ ← ← ← → | RockstarSpy, GameSpot, tracker.gg, Insider Gaming, Checkpoint | unverified | Unlock: rob 50 stores with your partner. |
+| Videotape | ↓ ↓ ↑ → → ↑ ← ← → ↓ | GameSpot, tracker.gg, Insider Gaming | unverified | Unlock: 50 partner activities. Newly reported Nov 22 (GamesRadar+); Checkpoint (Nov 24) still called it unsourced/GamesRadar+-only, but GameSpot, tracker.gg (Nov 26) and Insider Gaming (Nov 27) now print the same input. New row in this section only — see below. |
+| Dark Mirror | ↓ ↓ ↑ → → ↑ ← ← → ← | GameSpot, tracker.gg, Insider Gaming | unverified | Unlock: earn $500,000 from vehicle sales. Same history as Videotape. New row in this section only — see below. |
+
+### Why Drunk, Videotape and Dark Mirror are rows here, not in `data/evidence.json`
+
+All three were re-read in at least two direct sources (GameSpot live, tracker.gg Nov 26, Insider Gaming Nov 27; Drunk also Dexerto Nov 23 and Checkpoint Nov 24), so they are recorded above as unverified rows with their inputs and unlocks. They were **not** added to `data/evidence.json`, for two reasons:
+
+1. The manifest's `community_reports` are reviewed community posts — video captions, with a social platform, author handle and post time. Guide tables are not community posts; filing them there would mislabel the source.
+2. Adding three rows would change the hard-coded counts the tests assert (22 cheat reports, 18 Easter eggs) and would duplicate what the runtime Fandom wiki table already returns — the wiki is the live source for these inputs, the manifest is the fallback for the 18 video-captioned codes.
+
+A follow-up can add a proper guide-report structure to the manifest if the project wants one; this PR deliberately does not invent it.
+
+### Three new input conflicts, and one stale count
+
+- **Unlimited Focus, Cycle Weather, Raise Wanted Level** are now input-conflicting, not just unlock-conflicting: Dexerto (updated Nov 23, re-read Nov 29) prints a different sequence for each than every other guide re-read. The manifest's `conflict_groups` were not updated in this PR — that is a data + test change, and the Dexerto variants should first be confirmed as live text rather than a stale cache. This section is the record until then.
+- **The 21/40 count is stale.** As of Nov 26–27, GameSpot and tracker.gg print inputs for all 61 cheats, not 21. Sixty-one printed inputs from the same in-game list is still one origin, so no label changes — but no future text should quote "21 cross-confirmed, 40 TBC" as current.
+
+### Story-gate (agreed by every guide re-read)
+
+No cheat works until the story is finished — 91 missions, credits roll. The Cheats tab then appears in the Progress menu; each cheat has its own unlock, and progress made during the story counts. Using a cheat disables saving and trophies/achievements for that session. Entry: phone (D-pad Up), hold L1/LB, press R1/RB, then the D-pad sequence. Sources: Dexerto (Nov 23), Checkpoint (Nov 24), RockstarSpy (Nov 25), tracker.gg (Nov 26), Insider Gaming (Nov 27), GameSpot live (Nov 29; fresh-save test of the gate). Entry wording differs between guides ("holding L1 + R1" vs "hold L1 and press R1" vs "hold L1/LB and keep holding it while you press R1/RB") — same method, different phrasing; the repo does not pick one as tested.
+
+### Launch and patch facts (see docs/LAUNCH.md)
+
+Release Nov 19, 2026; PS5 and Xbox Series X|S only; single-player only at launch, no multiplayer/Online date announced; Standard $79.99 / Ultimate $99.99; 91 story missions; Jason Duval and Lucia Caminos; Leonida / modern Vice City; up to 212 GB; preload Nov 10, 2026; physical copies contain a download code. First patch 01.002.002, Nov 23, 2026: 7 fixes (crashes, weather stuck, autosave, phone calls, unable to lose Wanted Level, gym deadlift bar, partners not handing over loot bags); PS5 603.8 MB / Xbox 1.6 GB — sizes are reported (dataminer Tex2 via outlets), not Rockstar-published. Sony PlayStation Blog, Nov 23, 2026: more than 39 million unique PS5 players Nov 19–22, 683 million hours, biggest PlayStation launch in history. Sales figures of $3.79B / 32.5M are **not** cited as official — outlets repeat them, their origin is disputed; do not upgrade them.
+
+### M8ven, re-checked 2026-11-29
+
+Live page https://m8ven.ai/mcp/ahump20-gta6-mcp-4kyqq7, read Nov 29: **Grade B** (was C on Nov 21), Verified Publisher for ahump20, 1 star (was 0), "Code Verified · Sandbox Verified · Live Monitored", commit `beb2f32`. The hints note still stands: 4/4 tools missing `destructiveHint` / `idempotentHint` (fixed in the separate v0.1.4 mechanical PR). Two badge lines exist and differ — the generic page badge (`https://m8ven.ai/badge/mcp/ahump20-gta6-mcp`) and the tokenised Nov 26 claim-email badge (`ahump20-gta6-mcp-4kyqq7?v=0aa60ba85e0e9a8c7e355572bcce06b0`). **Neither was added to the README.** Badge addition is Austin's claim step; the Dec 14, 2026 deadline still stands.
+
+### Not done in this PR, and why
+
+- **Easter eggs:** the 8–10 eggs named in the Nov 29 social sweep (radio-tower giant egg, UFO abduction, Bigfoot/Skunk Ape quest, Michael De Santa's boat Marquis, Dexter's apartment, Arthur Morgan's hat, Vice City 2002 time-travel portal, underwater crashed UFO, Alien rescue / Area 51, Silent Hill hotel) were **not** added. Their guides (NerdSnack, ComicBookCo, TheGTA6Map, ixbt.games) were not directly re-read, and egg entries need a reviewed quote and fingerprint each. Follow-up, with direct re-reads.
+- **PC version / online mode:** not upgraded. Still only Oct 2026 reports and analyst expectation of a planned PC version, with no official announcement and no date; no multiplayer/Online date announced.
+- **Test count:** unresolved — VERIFICATION §18 says 299 tests, PR #6 says 599. Neither figure is quoted here, because no test run was possible for this PR (see below). Verify from a CI run before quoting either.
+- **No local checks were run.** The local clone failed an execution-risk check, so no `npm ci`, typecheck, test, `validate:evidence`, `check:fixtures` or smoke run was done locally. CI must run them before merge.
+
+### Next re-check trigger
+
+The next patch, or a guide stating its own test of a specific input + effect + platform, or two frame-inspected gameplay videos sharing no URL, origin or account. Matching guide tables alone will not trigger a promotion.
