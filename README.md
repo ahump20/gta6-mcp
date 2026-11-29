@@ -6,7 +6,25 @@ The server retrieves, extracts, filters and labels. Your assistant explains. The
 
 Unofficial. Not affiliated with Rockstar Games or Take-Two Interactive.
 
-**Status: last verified 2026-11-22; the game launched Nov 19, 2026.**
+**Evidence last re-read 2026-11-29; nothing was promoted — see [docs/VERIFICATION.md §25](docs/VERIFICATION.md). M8ven Grade B, Verified Publisher (Nov 29, 2026).**
+
+## This is not the other gta6-mcp
+
+| Project | What it is |
+|---|---|
+| **This repo — ahump20/gta6-mcp** | Headless stdio server. It does not play the game, does not read Reddit, X, YouTube or TikTok at run time, and contains no leaked material. |
+| Santy1422/gta6-mcp | Lets Claude play GTA 6 on a PS5 through Remote Play (14 tools). A different project with the same name. |
+| LeonidaLab/gta6-mcp | Hosted facts: release date, platforms, prices and editions, each marked official, reported or not announced. A good companion for those questions. |
+
+Do not confuse LeonidaLab with "Leonida", the DMCA'd PC recompilation of leaked GTA VI code. Take-Two sent a DMCA takedown on Nov 24, 2026 covering 3,007 repositories. This repo contains no leaked material, no game code and no PC-port links, and does not play the game.
+
+## The story-gate: read this before trying any code
+
+No cheat works until you finish the story — all 91 missions, credits roll. The Cheats tab then appears in the Progress menu. Each cheat has its own unlock, and progress you made during the story counts. Using a cheat disables saving and trophies/achievements for that session.
+
+To enter a code: press Up on the D-pad to bring up your phone, hold L1/LB, press R1/RB, then enter the D-pad sequence.
+
+Sources: Dexerto (Nov 23, 2026), Checkpoint (Nov 24), RockstarSpy (Nov 25), tracker.gg (Nov 26), Insider Gaming (Nov 27), GameSpot live (Nov 29; GameSpot loaded a fresh save to test the gate). Full dated record: [docs/VERIFICATION.md §25](docs/VERIFICATION.md).
 
 ## What you get today
 
@@ -22,7 +40,7 @@ Read this before installing. It is deliberately strict.
   - `gta.wiki` (Weird Gloop) does not allow automated use without prior consent. This server never requests it.
   - `gta.fandom.com` (Fandom) bars automated access without express written permission. The Fandom reader is built and tested but switched off. An operator who holds Fandom's permission turns it on by setting `GTA6_MCP_FANDOM_PERMISSION=granted`. Setting it states that you hold that permission.
 
-Details and dated evidence for every line above are in [docs/VERIFICATION.md](docs/VERIFICATION.md).
+Details and dated evidence for every line above are in [docs/VERIFICATION.md](docs/VERIFICATION.md). Launch facts (release, platforms, prices, first patch) are in [docs/LAUNCH.md](docs/LAUNCH.md).
 
 ## Install in Claude Code
 
@@ -101,6 +119,9 @@ Every result has the same shape: `status`, `summary`, `results`, `sources` and `
 - `confirmed`: an exact match to a reviewed approval whose supporting text was re-read and still matches, with no open dispute. Approval needs official documentation, a guide's own stated test of the input, effect and platform, two independent reports, or two independent gameplay videos whose frames a reviewer inspected.
 - `unverified`: reported by a source. Not a working code.
 - `conflicting`: sources disagree. Each variant is returned with its source.
+- `debunked`: shown false. No cheat currently carries this label.
+
+There is deliberately **no `cross-confirmed` level** in this repo. The guides that print cheat tables all read the same in-game list, so matching tables are one origin, not two independent ones. Two guides printing the same input does not promote it. See [docs/VERIFICATION.md §25](docs/VERIFICATION.md).
 
 A wiki, a social post, a screenshot or a single video never confirms a cheat. The rules and the reviewed data are in [`data/evidence.json`](data/evidence.json), described by [`docs/evidence.schema.json`](docs/evidence.schema.json).
 
@@ -119,6 +140,12 @@ Default-deny. Content is returned at a level only if a reviewer classified that 
 - [LeonidaLab/gta6-mcp](https://github.com/LeonidaLab/gta6-mcp): release date, platforms, prices and editions, each marked official, reported or not announced. A good companion for those questions.
 - [Ro25v04/gta6-mcp](https://github.com/Ro25v04/gta6-mcp): a reader for the Fandom GTA Wiki. This project borrows its list of helper sub-pages to skip in search.
 - [Santy1422/gta6-mcp](https://github.com/Santy1422/gta6-mcp): lets Claude play the game on a PS5 through Remote Play.
+
+## Changelog
+
+- **2026-11-29 — evidence refresh (this change, as of Nov 29, 2026):** re-read Dexerto, RockstarSpy, GameSpot (live again), Checkpoint, tracker.gg and Insider Gaming; recorded the story-gate, the Dexerto input disagreements, and the unlock conflicts in [docs/VERIFICATION.md §25](docs/VERIFICATION.md); added [docs/LAUNCH.md](docs/LAUNCH.md). **Nothing was promoted:** confirmed stays 0, the 18 manifest codes stay unverified, Attack Force stays conflicting. Next re-check trigger: the next patch, or a guide stating its own test of a specific input + effect + platform, or two frame-inspected gameplay videos sharing no origin.
+- **2026-11-22 — v0.1.3:** removed one wrongly-listed Easter egg (the "before GTA 6" meme; see VERIFICATION §23). 17 guide-listed Easter eggs plus 1 community report.
+- **2026-11-22 — v0.1.2:** 18 reported codes, 18 Easter eggs (one later removed), default calls that report counts.
 
 ## Develop
 
