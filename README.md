@@ -30,7 +30,7 @@ Sources: Dexerto (Nov 23, 2026), Checkpoint (Nov 24), RockstarSpy (Nov 25), trac
 
 Read this before installing. It is deliberately strict.
 
-- **Confirmed cheats: zero.** No cheat has met the confirmation rules yet. The published lists are reports, and the guides that print them do not say they tested each code. The frames of five launch-week videos were inspected: every one shows codes as captions or cards, and none shows a code being entered or its effect.
+- **Confirmed cheats: zero.** No cheat has met the confirmation rules yet. The published lists are reports, and the guides that print them do not say they tested each code. The frames of five launch-week (Nov 18-21) videos were inspected: every one shows codes as captions or cards, and none shows a code being entered or its effect.
 - **Eighteen reported codes, all unverified.** With `include_unverified: true`, `list_cheats` returns each code's name and the D-pad sequence one video captions for it, with the link. No platform and no effect is attached, because the video shows neither. Treat them as leads to try, not working codes.
 - **One recorded dispute.** Attack Force is printed with 8 inputs by GameSpot and 9 by PC Gamer. Three videos show the 9-input version as text. All are returned as reports, none as a working code; three videos repeating a list is not three tests.
 - **Eighteen reported Easter eggs**, all unverified, shown from the `discovery` level up. Seventeen are listed by at least two published guides, such as Dexter's apartment, the Skunk Ape and the dog on a jet ski; each entry names its listings and says this project has not seen it in the game. The eighteenth is a video of a radio tower climb whose frames show a nest and an egg at the top.
