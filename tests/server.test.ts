@@ -1,8 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client';
 import { describe, expect, it } from 'vitest';
 import { loadManifest } from '../src/evidence.js';
 import { CheatsOutput, EggsOutput, PageOutput, SearchOutput } from '../src/schemas.js';
-import { createServer } from '../src/server.js';
+import { SERVER_VERSION, createServer } from '../src/server.js';
 import { renderText } from '../src/tools.js';
 import { fakeHttp, fixtureJson, okJson } from './helpers.js';
 
@@ -83,5 +84,12 @@ describe('server', () => {
       () => true,
     );
     expect(outcome).toBe(true);
+  });
+});
+
+describe('server identity', () => {
+  it('reports the version in package.json, so a release cannot ship a stale one', () => {
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { version: string };
+    expect(SERVER_VERSION).toBe(pkg.version);
   });
 });
