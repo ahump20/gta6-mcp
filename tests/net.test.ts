@@ -178,11 +178,11 @@ describe('createHttp', () => {
     expect(reasonOf(await r.http.get(FANDOM))).toBe('ok');
   });
 
-  it('returns the expired entry labelled stale when the refresh fails', async () => {
+  it('returns an expired Wikipedia entry labelled stale when the refresh fails', async () => {
     const r = rig((_url, call) => (call === 1 ? json({ a: 1 }) : new Response('down', { status: HTTP_FORBIDDEN })));
-    await r.http.get(FANDOM);
+    await r.http.get(WIKIPEDIA);
     r.advance(OVER_AN_HOUR_MS);
-    const result = await r.http.get(FANDOM);
+    const result = await r.http.get(WIKIPEDIA);
     expect(result).toMatchObject({ ok: true, stale: true, fetched_at: '1970-01-01T00:00:00.000Z', json: { a: 1 } });
   });
 
@@ -277,12 +277,19 @@ describe('robustness fixes', () => {
     expect(await r.http.get(FANDOM)).toMatchObject({ ok: true, json: { a: 1 } });
   });
 
-  it('keeps the good cached copy through a read-only window', async () => {
+  it('keeps the good Wikipedia copy through a read-only window', async () => {
+    const r = rig((_url, call) => (call === 1 ? json({ a: 1 }) : json(READ_ONLY)));
+    await r.http.get(WIKIPEDIA);
+    r.advance(OVER_AN_HOUR_MS);
+    expect(await r.http.get(WIKIPEDIA)).toMatchObject({ ok: true, stale: true, json: { a: 1 } });
+    expect(await r.http.get(WIKIPEDIA)).toMatchObject({ ok: true, stale: true, json: { a: 1 } });
+  });
+
+  it('lets an expired Fandom copy go through a read-only window', async () => {
     const r = rig((_url, call) => (call === 1 ? json({ a: 1 }) : json(READ_ONLY)));
     await r.http.get(FANDOM);
     r.advance(OVER_AN_HOUR_MS);
-    expect(await r.http.get(FANDOM)).toMatchObject({ ok: true, stale: true, json: { a: 1 } });
-    expect(await r.http.get(FANDOM)).toMatchObject({ ok: true, stale: true, json: { a: 1 } });
+    expect(reasonOf(await r.http.get(FANDOM))).toBe('api_error');
   });
 
   it('still answers a missing page as missing through the real client', async () => {

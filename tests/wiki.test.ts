@@ -73,8 +73,8 @@ describe('search', () => {
     const result = await search(http, 'fandom', 'GTA VI cheats', SEARCH_LIMIT);
     const [first, second] = result.kind === 'ok' ? result.hits : [];
     expect([first, second]).toEqual([
-      { title: 'Cheats in GTA VI', snippet: null },
-      { title: 'Cheats in GTA V', snippet: null },
+      { title: 'Cheats in GTA VI', snippet: null, revision_timestamp: '2026-11-19T17:14:40Z' },
+      { title: 'Cheats in GTA V', snippet: null, revision_timestamp: '2026-07-27T00:43:23Z' },
     ]);
     expect(http.requests[0]).toContain('srsearch=GTA VI cheats');
     expect(http.requests[0]).toContain(`srlimit=${SEARCH_LIMIT}`);

@@ -120,6 +120,7 @@ interface Hit {
   readonly provider: Provider;
   readonly title: string;
   readonly snippet: string | null;
+  readonly revision_timestamp: string | null;
 }
 
 interface ProviderHits {
@@ -182,6 +183,7 @@ export async function searchGta6(
     (hit): SearchHit => ({
       title: hit.title,
       snippet: full ? hit.snippet : null,
+      revision_timestamp: hit.revision_timestamp,
       url: `${PROVIDERS[hit.provider].pageBase}${encodeURIComponent(hit.title.replaceAll(' ', '_'))}`,
       provider: hit.provider,
       disclosure: registry.titles.some((t) => t.provider === hit.provider && t.title === hit.title) ? 'reviewed' : 'unreviewed',
@@ -802,7 +804,7 @@ function resultLine(result: unknown): string {
   }
   if ('provider' in result) {
     const hit = result as SearchHit;
-    return `- ${hit.title} (${hit.provider}, ${hit.evidence_label}, ${hit.disclosure}) ${hit.url}${hit.snippet ? `: ${hit.snippet}` : ''}`;
+    return `- ${hit.title} (${hit.provider}, ${hit.evidence_label}, ${hit.disclosure}${hit.revision_timestamp ? `, revision of ${hit.revision_timestamp}` : ''}) ${hit.url}${hit.snippet ? `: ${hit.snippet}` : ''}`;
   }
   if ('review_status' in result) {
     const page = result as PageResult;
@@ -819,7 +821,7 @@ function resultLine(result: unknown): string {
 /** The text block is derived from the already-filtered envelope and from nothing else. */
 export function renderText(envelope: Envelope<unknown>): string {
   const sources = envelope.sources.map(
-    (s) => `- ${s.title}: ${s.url} (${s.license}; retrieved ${s.retrieved_at}${s.revision_id === undefined ? '' : `; revision ${s.revision_id}`})`,
+    (s) => `- ${s.title}: ${s.url} (${s.attribution}; ${s.license}; retrieved ${s.retrieved_at}${s.revision_id === undefined ? '' : `; revision ${s.revision_id}`})`,
   );
   return [
     envelope.summary,

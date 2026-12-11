@@ -247,10 +247,17 @@ export function createHttp(deps: HttpDeps): Http {
     return readBody(res, expect);
   }
 
+  // Fandom's permission caps caching at one hour: expired Fandom entries are dropped, never kept as a stale fallback.
+  function dropExpiredFandom(): void {
+    const expired = [...cache.entries()].filter(([k, e]) => new URL(k.slice(k.indexOf(':') + 1)).host === fandomHost && deps.now() - e.at >= CACHE_TTL_MS);
+    expired.forEach(([k]) => cache.delete(k));
+  }
+
   async function load(url: string, opts: GetOptions): Promise<HttpResult> {
     const expect = opts.expect ?? 'json';
     // A json read and a text read of one URL are different entries.
     const key = `${expect}:${url}`;
+    dropExpiredFandom();
     const cached = cache.get(key);
     const age = cached ? deps.now() - cached.at : Infinity;
     if (cached && !opts.fresh && age < CACHE_TTL_MS) {
@@ -264,8 +271,9 @@ export function createHttp(deps: HttpDeps): Http {
       if (cache.size > CACHE_MAX_ENTRIES && !oldest.done) cache.delete(oldest.value);
       return result;
     }
-    if (cached && !opts.fresh && result.reason !== 'blocked') {
-      return { ok: true, body: cached.body, json: cached.json, fetched_at: iso(cached.at), stale: true };
+    const fallback = cache.get(key);
+    if (fallback && !opts.fresh && result.reason !== 'blocked') {
+      return { ok: true, body: fallback.body, json: fallback.json, fetched_at: iso(fallback.at), stale: true };
     }
     return result;
   }

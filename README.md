@@ -39,6 +39,7 @@ Read this before installing. It is deliberately strict.
 - **The GTA Wiki is not read out of the box.** Both of its hosts restrict automated access:
   - `gta.wiki` (Weird Gloop) does not allow automated use without prior consent. This server never requests it.
   - `gta.fandom.com` (Fandom) bars automated access without express written permission. The Fandom reader is built and tested but switched off. An operator who holds Fandom's permission turns it on by setting `GTA6_MCP_FANDOM_PERMISSION=granted`. Setting it states that you hold that permission.
+  - Fandom gave this project's maintainer that permission on 2026-12-09, for the maintainer's own use only. **It does not extend to anyone else who installs or runs this software.** Each operator who wants the Fandom reader on must ask Fandom for their own written permission first. The conditions the reader is built to keep are listed in [NOTICE.md](NOTICE.md).
 
 Details and dated evidence for every line above are in [docs/VERIFICATION.md](docs/VERIFICATION.md). Launch facts (release, platforms, prices, first patch) are in [docs/LAUNCH.md](docs/LAUNCH.md).
 
@@ -91,7 +92,7 @@ startup_timeout_sec = 60
 
 `required` makes Codex wait for the server. It also means Codex reports a startup failure whenever the server cannot start, for example with no network.
 
-An operator who holds Fandom's permission passes the setting with `--env`: `codex mcp add gta6 --env GTA6_MCP_FANDOM_PERMISSION=granted -- gta6-mcp`.
+An operator who holds their own written permission from Fandom passes the setting with `--env`: `codex mcp add gta6 --env GTA6_MCP_FANDOM_PERMISSION=granted -- gta6-mcp`.
 
 To remove it: `codex mcp remove gta6`, then `npm uninstall -g gta6-mcp`.
 
