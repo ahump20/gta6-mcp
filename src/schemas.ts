@@ -92,6 +92,8 @@ export const EggsInput = z.object({
 export const SearchHit = z.object({
   title: z.string(),
   snippet: z.string().nullable(),
+  /** Time of the page's latest edit when it was searched: the revision a hit describes. */
+  revision_timestamp: z.string().nullable(),
   url: z.string(),
   provider: Provider,
   disclosure: z.enum(['reviewed', 'unreviewed']),

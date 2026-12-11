@@ -48,7 +48,7 @@ export type PageFetch = PageOk | { readonly kind: 'missing' } | Unavailable;
 
 export interface SearchOk {
   readonly kind: 'ok';
-  readonly hits: readonly { readonly title: string; readonly snippet: string | null }[];
+  readonly hits: readonly { readonly title: string; readonly snippet: string | null; readonly revision_timestamp: string | null }[];
   readonly retrieved_at: string;
   readonly stale: boolean;
 }
@@ -71,7 +71,7 @@ const ParseResponse = z.object({
   }),
 });
 const SearchResponse = z.object({
-  query: z.object({ search: z.array(z.object({ title: z.string(), snippet: z.string().optional() })) }),
+  query: z.object({ search: z.array(z.object({ title: z.string(), snippet: z.string().optional(), timestamp: z.string().optional() })) }),
 });
 const CategoriesResponse = z.object({
   continue: z.record(z.string(), z.string()).optional(),
@@ -119,14 +119,14 @@ export async function fetchPage(http: Http, provider: Provider, title: string): 
 
 export async function search(http: Http, provider: Provider, query: string, limit: number): Promise<SearchOk | Unavailable> {
   const res = await http.get(
-    apiUrl(provider, { action: 'query', list: 'search', srsearch: query, srlimit: String(limit), srprop: 'snippet' }),
+    apiUrl(provider, { action: 'query', list: 'search', srsearch: query, srlimit: String(limit), srprop: 'snippet|timestamp' }),
   );
   if (!res.ok) return unavailable(res.reason, res.detail);
   const parsed = SearchResponse.safeParse(res.json);
   if (!parsed.success) return unavailable('api_error', 'unsupported search response');
   const hits = parsed.data.query.search.map((hit) => {
     const snippet = stripHtml(hit.snippet ?? '');
-    return { title: hit.title, snippet: snippet === '' ? null : snippet };
+    return { title: hit.title, snippet: snippet === '' ? null : snippet, revision_timestamp: hit.timestamp ?? null };
   });
   return { kind: 'ok', hits, retrieved_at: res.fetched_at, stale: res.stale };
 }
