@@ -281,7 +281,7 @@ export function createHttp(deps: HttpDeps): Http {
   return {
     async get(url: string, opts: GetOptions = {}): Promise<HttpResult> {
       const refused = refusal(url);
-    if (refused) return refused;
+      if (refused) return refused;
       const key = `${opts.fresh ? 'fresh' : 'cached'}:${opts.expect ?? 'json'}:${url}`;
       const running = inFlight.get(key);
       if (running) return running;

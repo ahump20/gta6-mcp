@@ -96,8 +96,11 @@ function replaceNested(text: string, pattern: RegExp, replacement: string): stri
   return next === text ? text : replaceNested(next, pattern, replacement);
 }
 
+// One pass over the known entities, so "&amp;lt;" becomes the literal "&lt;" and is not decoded twice. Accepts "&amp;" and "&#039;". Rejects "&copy;".
+const ENTITY = new RegExp(Object.keys(ENTITIES).join('|'), 'g');
+
 function decodeEntities(text: string): string {
-  return Object.entries(ENTITIES).reduce((out, [entity, char]) => out.replaceAll(entity, char), text);
+  return text.replace(ENTITY, (entity) => ENTITIES[entity] ?? entity);
 }
 
 /** Reduces an HTML fragment, such as a search snippet, to plain text. */

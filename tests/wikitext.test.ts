@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { mentionsGtaVi, parseCheatTable, parseInput, splitSections, toPlainText } from '../src/wikitext.js';
+import { mentionsGtaVi, parseCheatTable, parseInput, splitSections, stripHtml, toPlainText } from '../src/wikitext.js';
 
 const real = (name: string): string =>
   (JSON.parse(readFileSync(`tests/fixtures/real/${name}`, 'utf8')) as { parse: { wikitext: string } }).parse.wikitext;
@@ -115,5 +115,12 @@ describe('mentionsGtaVi', () => {
 
   it.each(['Grand Theft Auto V', 'GTA Vice City', 'Grand Theft Auto: Vice City', 'GTA VII', 'GTA 64'])('rejects %s', (text) => {
     expect(mentionsGtaVi(text)).toBe(false);
+  });
+});
+
+describe('entity decoding', () => {
+  it('decodes each entity once, so an escaped entity stays literal', () => {
+    expect(stripHtml('Tom &amp;lt;3 &amp;amp; Jerry &lt;b&gt;')).toBe('Tom &lt;3 &amp; Jerry <b>');
+    expect(toPlainText("Rock &amp;quot;n&amp;quot; roll &amp; more").text).toBe('Rock &quot;n&quot; roll & more');
   });
 });

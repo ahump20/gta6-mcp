@@ -16,7 +16,7 @@ cheat rows until a source documents them for GTA VI.
 
 ## Runtime
 
-- Node `>=20`. TypeScript, `zod/v4`, `@modelcontextprotocol/server@2.4.0`.
+- Node `>=20`. TypeScript, `zod/v4`, `@modelcontextprotocol/server@2.5.0`.
 - `serveStdio(createServer)`: one factory serves the legacy (2025) and modern
   (`2026-07-28`) eras. Protocol messages on stdout, diagnostics on stderr.
 - User-Agent `gta6-mcp/0.1 (+https://github.com/ahump20/gta6-mcp)`.
