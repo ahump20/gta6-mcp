@@ -600,3 +600,21 @@ Live page https://m8ven.ai/mcp/ahump20-gta6-mcp-4kyqq7, read Nov 29: **Grade B**
 ### Next re-check trigger
 
 The next patch, or a guide stating its own test of a specific input + effect + platform, or two frame-inspected gameplay videos sharing no URL, origin or account. Matching guide tables alone will not trigger a promotion.
+
+## 26. The published v0.1.4 release, verified
+
+Reviewer: Claude Opus 5.5 (AI agent, Anthropic), Claude Code session, running commands on the owner's MacBook Pro because the cloud session could not reach Wikipedia. 2026-12-11, 06:58Z to 07:06Z.
+
+| Item | Result |
+|---|---|
+| Release | https://github.com/ahump20/gta6-mcp/releases/tag/v0.1.4 |
+| Shipped commit | `a8b131ebf7fbd920a86e8e34761d5ed4e32ca48c` (merge of pull request 12), tagged `v0.1.4` |
+| CI | Pass on Node 20, 22 and 24 for the shipped commit, and in the release run |
+| Before the tag | Fresh clone, Node 22.17.1: typecheck, 310 tests, build, evidence and fixture checks pass; live protocol test passed on both protocol versions with Wikipedia reachable. The packed tarball, run through `npx` with an empty cache on Node 20.20.2 and npm 10.8.2, passed the same test. |
+| Tarball | `gta6-mcp-0.1.4.tgz`, SHA-256 `79391cb58c820f41c2dee26ae71ec60b4156028b6bc74647f0c85e4bf420745a`. The tarball packed locally before the tag and a fresh download of the published one both match the published checksum. |
+| `npx -y <release tarball URL>` | Node 20.20.2, npm 10.8.2, empty cache: live protocol test passed on both protocol versions; the server reported 0.1.4 |
+| `npx -y github:ahump20/gta6-mcp#v0.1.4` | Node 20.20.2, npm 10.8.2, empty cache: live protocol test passed on both protocol versions; the server reported 0.1.4 |
+| Coverage | gta.wiki never requested; gta.fandom.com not requested (permission not recorded); en.wikipedia.org reachable. 0 confirmed cheats, 22 reports with `include_unverified`, 18 Easter eggs at `discovery`. Same as v0.1.3. |
+| Not tested | Claude Code and Codex plain-question runs, the ChatGPT desktop app, the IDE extension. No entry was checked in the game. |
+
+The filtered record of the two `npx` runs is attached to the release as `gta6-mcp-0.1.4-verification.json`, with the wire logs beside it.
