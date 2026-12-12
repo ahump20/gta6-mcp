@@ -53,13 +53,17 @@ claude mcp add --scope local gta6 -- npx -y https://github.com/ahump20/gta6-mcp/
 
 That installs the release file. Its [SHA-256 checksum](https://github.com/ahump20/gta6-mcp/releases/download/v0.1.5/gta6-mcp-0.1.5.tgz.sha256) is published beside it on the [release page](https://github.com/ahump20/gta6-mcp/releases/tag/v0.1.5).
 
+The published v0.1.5 tarball passed both protocol tests on Node 20 with an empty npm cache. See the [verification log](https://github.com/ahump20/gta6-mcp/releases/download/v0.1.5/gta6-mcp-0.1.5-verification.json) and [wire logs](https://github.com/ahump20/gta6-mcp/releases/download/v0.1.5/gta6-mcp-0.1.5-wire-logs.tar.gz).
+
 Already installed an earlier version? Run `claude mcp remove gta6 --scope local` first, then the command above.
 
-Straight from the tagged source, which builds on install, also works:
+The optional tagged-source route builds on install:
 
 ```sh
 claude mcp add --scope local gta6 -- npx -y github:ahump20/gta6-mcp#v0.1.5
 ```
+
+Use the prebuilt tarball above for a fresh install. An empty-cache v0.1.5 source run exceeded the handshake timeout while npm downloaded and built dependencies, before the server was ready.
 
 The [v0.1.4 verification log](https://github.com/ahump20/gta6-mcp/releases/download/v0.1.4/gta6-mcp-0.1.4-verification.json) records the earlier Node 20 tests of both install routes and both protocol versions. In those npm 10 tests, the source route worked with the tag but failed with a full commit hash.
 

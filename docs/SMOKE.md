@@ -18,7 +18,21 @@ npm run smoke -- --out report.json
 npm run smoke -- --out report.json -- node /path/to/node_modules/gta6-mcp/dist/index.js
 ```
 
-## Recorded run
+## Recorded v0.1.5 run — 2026-12-12
+
+Node 20.20.2 and npm 10.8.2, release commit `1951421186fec7215e50292b690c41f47179e084`. The [release workflow](https://github.com/ahump20/gta6-mcp/actions/runs/48969362272) passed.
+
+| Check | Result |
+|---|---|
+| Packed tarball before tagging | Both legacy and modern protocol tests passed. |
+| Published tarball through `npx`, empty npm cache | Both protocol tests passed; server reported `0.1.5`. |
+| Providers | Wikipedia reachable; Fandom not permitted, with no request made. |
+| Downloaded SHA-256 | `6a75016aefaec505615e5d5c5e9668983bdc7808d15ea215d999bae95dc47cef`; matched the published checksum and the tarball packed before tagging. |
+| Optional tagged source, empty npm cache | Handshake timed out while npm downloaded and built dependencies; the package was not ready. Use the prebuilt tarball for a fresh install. |
+
+Published records: [verification log](https://github.com/ahump20/gta6-mcp/releases/download/v0.1.5/gta6-mcp-0.1.5-verification.json) and [wire logs](https://github.com/ahump20/gta6-mcp/releases/download/v0.1.5/gta6-mcp-0.1.5-wire-logs.tar.gz).
+
+## Recorded v0.1.4 run
 
 [`docs/smoke/local-node20.json`](smoke/local-node20.json): Node v20.20.2, npm 10.8.2, SDK client and server 2.5.0, 2026-12-11, run against the published v0.1.4 release file through `npx` with an empty cache. The file records the commit it tested. Local paths are reduced to placeholders.
 
