@@ -75,6 +75,7 @@ interface CacheEntry {
   readonly body: string;
   readonly json: unknown;
   readonly at: number;
+  readonly expiryTimer?: ReturnType<typeof setTimeout>;
 }
 
 const fail = (reason: FailReason, detail: string): HttpFailure => ({ ok: false, reason, detail });
@@ -247,10 +248,24 @@ export function createHttp(deps: HttpDeps): Http {
     return readBody(res, expect);
   }
 
-  // Fandom's permission caps caching at one hour: expired Fandom entries are dropped, never kept as a stale fallback.
+  function deleteCached(key: string): void {
+    clearTimeout(cache.get(key)?.expiryTimer);
+    cache.delete(key);
+  }
+
+  // Expire Fandom content even while idle, without keeping Node running.
+  function scheduleFandomExpiry(key: string): ReturnType<typeof setTimeout> {
+    const timer = setTimeout(() => {
+      if (cache.get(key)?.expiryTimer === timer) deleteCached(key);
+    }, CACHE_TTL_MS);
+    timer.unref();
+    return timer;
+  }
+
+  // Also enforce the deadline on reads if the clock advances before a timer callback runs.
   function dropExpiredFandom(): void {
     const expired = [...cache.entries()].filter(([k, e]) => new URL(k.slice(k.indexOf(':') + 1)).host === fandomHost && deps.now() - e.at >= CACHE_TTL_MS);
-    expired.forEach(([k]) => cache.delete(k));
+    expired.forEach(([k]) => deleteCached(k));
   }
 
   async function load(url: string, opts: GetOptions): Promise<HttpResult> {
@@ -265,12 +280,18 @@ export function createHttp(deps: HttpDeps): Http {
     }
     const result = await fetchOnce(url, expect);
     if (result.ok) {
-      cache.delete(key);
-      cache.set(key, { body: result.body, json: result.json, at: deps.now() });
+      deleteCached(key);
+      cache.set(key, {
+        body: result.body,
+        json: result.json,
+        at: deps.now(),
+        expiryTimer: new URL(url).host === fandomHost ? scheduleFandomExpiry(key) : undefined,
+      });
       const oldest = cache.keys().next();
-      if (cache.size > CACHE_MAX_ENTRIES && !oldest.done) cache.delete(oldest.value);
+      if (cache.size > CACHE_MAX_ENTRIES && !oldest.done) deleteCached(oldest.value);
       return result;
     }
+    dropExpiredFandom();
     const fallback = cache.get(key);
     if (fallback && !opts.fresh && result.reason !== 'blocked') {
       return { ok: true, body: fallback.body, json: fallback.json, fetched_at: iso(fallback.at), stale: true };
