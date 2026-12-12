@@ -48,20 +48,20 @@ Details and dated evidence for every line above are in [docs/VERIFICATION.md](do
 Requires Node.js 20 or newer.
 
 ```sh
-claude mcp add --scope local gta6 -- npx -y https://github.com/ahump20/gta6-mcp/releases/download/v0.1.4/gta6-mcp-0.1.4.tgz
+claude mcp add --scope local gta6 -- npx -y https://github.com/ahump20/gta6-mcp/releases/download/v0.1.5/gta6-mcp-0.1.5.tgz
 ```
 
-That installs the release file. Its SHA-256 checksum is `79391cb58c820f41c2dee26ae71ec60b4156028b6bc74647f0c85e4bf420745a`, published beside it on the [release page](https://github.com/ahump20/gta6-mcp/releases/tag/v0.1.4).
+That installs the release file. Its [SHA-256 checksum](https://github.com/ahump20/gta6-mcp/releases/download/v0.1.5/gta6-mcp-0.1.5.tgz.sha256) is published beside it on the [release page](https://github.com/ahump20/gta6-mcp/releases/tag/v0.1.5).
 
 Already installed an earlier version? Run `claude mcp remove gta6 --scope local` first, then the command above.
 
 Straight from the tagged source, which builds on install, also works:
 
 ```sh
-claude mcp add --scope local gta6 -- npx -y github:ahump20/gta6-mcp#v0.1.4
+claude mcp add --scope local gta6 -- npx -y github:ahump20/gta6-mcp#v0.1.5
 ```
 
-Both commands were tested against the published release on Node 20 and passed the live protocol test on both protocol versions; the record is the release's [verification log](https://github.com/ahump20/gta6-mcp/releases/download/v0.1.4/gta6-mcp-0.1.4-verification.json). One limit: on npm 10, the source route works with the tag but fails if you replace the tag with a full commit hash.
+The [v0.1.4 verification log](https://github.com/ahump20/gta6-mcp/releases/download/v0.1.4/gta6-mcp-0.1.4-verification.json) records the earlier Node 20 tests of both install routes and both protocol versions. In those npm 10 tests, the source route worked with the tag but failed with a full commit hash.
 
 The package is published to GitHub Releases only, not to the npm registry. It needs no account, key or hosted service.
 
@@ -70,7 +70,7 @@ The package is published to GitHub Releases only, not to the npm registry. It ne
 Requires Node.js 20 or newer. Install the same release file once, then point Codex at it:
 
 ```sh
-npm install -g https://github.com/ahump20/gta6-mcp/releases/download/v0.1.4/gta6-mcp-0.1.4.tgz
+npm install -g https://github.com/ahump20/gta6-mcp/releases/download/v0.1.5/gta6-mcp-0.1.5.tgz
 codex mcp add gta6 -- gta6-mcp
 ```
 
@@ -85,7 +85,7 @@ To run it through `npx` anyway, with nothing installed, put this in `~/.codex/co
 ```toml
 [mcp_servers.gta6]
 command = "npx"
-args = ["-y", "https://github.com/ahump20/gta6-mcp/releases/download/v0.1.4/gta6-mcp-0.1.4.tgz"]
+args = ["-y", "https://github.com/ahump20/gta6-mcp/releases/download/v0.1.5/gta6-mcp-0.1.5.tgz"]
 required = true
 startup_timeout_sec = 60
 ```
@@ -144,6 +144,7 @@ Default-deny. Content is returned at a level only if a reviewer classified that 
 
 ## Changelog
 
+- **2026-12-12 — v0.1.5:** Fandom cache entries expire while idle, with timers that allow normal process exit and a final expiration check before fallback. Wikipedia's stale fallback and default-disabled Fandom access are preserved.
 - **2026-12-11 — v0.1.4:** MCP SDK 2.5.0; every tool declares all four MCP hints; Fandom reads stay inside Fandom's written permission; wiki text such as `&amp;lt;` is decoded once, not twice. Evidence unchanged: 0 confirmed, 22 reports, 18 Easter eggs.
 - **2026-11-29 — evidence refresh (this change, as of Nov 29, 2026):** re-read Dexerto, RockstarSpy, GameSpot (live again), Checkpoint, tracker.gg and Insider Gaming; recorded the story-gate, the Dexerto input disagreements, and the unlock conflicts in [docs/VERIFICATION.md §25](docs/VERIFICATION.md); added [docs/LAUNCH.md](docs/LAUNCH.md). **Nothing was promoted:** confirmed stays 0, the 18 manifest codes stay unverified, Attack Force stays conflicting. Next re-check trigger: the next patch, or a guide stating its own test of a specific input + effect + platform, or two frame-inspected gameplay videos sharing no origin.
 - **2026-11-22 — v0.1.3:** removed one wrongly-listed Easter egg (the "before GTA 6" meme; see VERIFICATION §23). 17 guide-listed Easter eggs plus 1 community report.
